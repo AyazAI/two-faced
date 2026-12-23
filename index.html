@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No connect-src for any website: this page cannot send your photos anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src blob: data:; form-action 'none'; base-uri 'none'">
+<title>Two-Faced: one picture, two faces</title>
+<meta name="description" content="One picture that shows one face up close and another from across the room. Make one from any two photos, in your browser.">
+<meta property="og:title" content="Two-Faced: one picture, two faces">
+<meta property="og:description" content="Up close it's one face. From across the room it's another. Make your own from two photos.">
+<meta property="og:image" content="https://ayazai.github.io/two-faced/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23f2b33d' d='M16 2a14 14 0 0 0 0 28z'/><path fill='%231d4b50' d='M16 2a14 14 0 0 1 0 28z'/></svg>">
+<link rel="stylesheet" href="style.css">
+
+<main id="gallery">
+  <canvas id="room" aria-label="A gallery wall with pictures that change as you walk"></canvas>
+  <header><h1>Two-Faced</h1><p id="hint">What do you see? Now walk closer.</p></header>
+  <div id="walk">
+    <p id="label" aria-live="polite"></p>
+    <button id="step" type="button">Walk closer</button>
+    <label><span>Across the room</span>
+      <input id="dist" type="range" min="0" max="1000" value="0" aria-label="How close you are standing">
+      <span>Up close</span></label>
+    <button id="open" type="button">Make your own</button>
+  </div>
+</main>
+
+<aside id="maker" hidden>
+  <div class="top"><h2>Make your own</h2><button id="close" type="button">Done</button></div>
+  <p class="quiet">Your photos stay on this device. Front-facing faces work best.</p>
+  <div id="slots"></div>
+  <button id="swap" type="button">Swap the two photos</button>
+  <div class="sliders">
+    <label>How far before it changes <input id="reach" type="range" min="0" max="100" value="60"></label>
+    <label>How bold the close-up face is <input id="strength" type="range" min="0" max="100" value="80"></label>
+    <label>Crop <input id="zoom" type="range" min="70" max="180" value="100"></label>
+    <label class="check"><input id="colour" type="checkbox" checked> Colour</label>
+  </div>
+  <div class="save">
+    <button id="png" type="button" class="main">Save picture</button>
+    <button id="video" type="button">Save a walking video</button>
+    <button id="print" type="button">Print</button>
+  </div>
+  <p id="note" class="quiet" role="status"></p>
+</aside>
+
+<footer id="credits"></footer>
+<img id="paper" alt="">
+
+<script src="src/photos.js"></script>
+<script src="src/samples.js"></script>
+<script src="src/blend.js"></script>
+<script src="src/room.js"></script>
+<script src="src/face.js"></script>
+<script src="src/app.js"></script>
+</html>
